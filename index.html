@@ -429,7 +429,7 @@ footer.foot b{color:var(--ink); font-weight:600}
       <a href="#talks" data-it="Interventi" data-en="Talks"></a>
       <a href="#media" data-it="Video" data-en="Video"></a>
       <a href="#contatti" data-it="Contatti" data-en="Contact"></a>
-      <a href="biblioteca.intro" data-it="Biblioteca" data-en="Library"></a>
+      <a href="#biblioteca-intro" data-it="Biblioteca" data-en="Library"></a>
       <a href="knowledge-network/" data-it="Knowledge Network" data-en="Knowledge Network"></a>
     </nav>
     <div class="langtoggle" role="group" aria-label="Lingua / Language">
@@ -1275,7 +1275,11 @@ document.addEventListener("DOMContentLoaded", ()=>{
 
   // scrollspy
   const navA = [...document.querySelectorAll(".navlinks a")];
-  const secs = navA.map(a=> document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const secs = navA
+    .map(a=> a.getAttribute("href"))
+    .filter(h=> h && h.startsWith("#") && h.length>1)
+    .map(h=> document.querySelector(h))
+    .filter(Boolean);
   const spy = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{
       if(e.isIntersecting){
